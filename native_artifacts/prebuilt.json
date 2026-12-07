@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "sourceKey": "d62c95ce33e1c465c68abb13417f7aeed42efea8574544a85935d479f7e8f9f4",
-  "release": "https://github.com/Telosnex/mxc_sdk_dart/releases/tag/native-d62c95ce33e1c465",
+  "sourceKey": "33c7503f73e832e2aeb374548dc12323ca0fecb69e5b76eba85d198bb263080f",
+  "release": "https://github.com/Telosnex/mxc_sdk_dart/releases/tag/native-33c7503f73e832e2",
   "targets": {
     "windows-arm64": {
-      "runner": "win11-vs2026-arm64 20261112.217.1",
-      "toolchain": "Visual Studio 18.12.0, cmake version 4.5.0, Rust 1.93 (aarch64-pc-windows-msvc)",
+      "runner": "win11-vs2026-arm64 20261127.230.1",
+      "toolchain": "Visual Studio 18.12.1, cmake version 4.5.1, Rust 1.93 (aarch64-pc-windows-msvc)",
       "files": [
         {
           "name": "mxc_ffi.dll",
-          "sha256": "5eeea0055e6cb210bc40fafcd42b0b46d7f86e9c9eb37499e107df926f980529",
-          "url": "https://github.com/Telosnex/mxc_sdk_dart/releases/download/native-d62c95ce33e1c465/windows-arm64-mxc_ffi.dll.gz",
-          "downloadSha256": "241d70ff8023146b66dc138faa2cc67300e71264bcbbb33b2a92d6c5e2539d91",
+          "sha256": "e05ee138e8b33505f35e74c8d3f693df7260b43c7d81ed79a7a4b566fa122f69",
+          "url": "https://github.com/Telosnex/mxc_sdk_dart/releases/download/native-33c7503f73e832e2/windows-arm64-mxc_ffi.dll.gz",
+          "downloadSha256": "cf53b24bed1eda461c9b57dd28bd05e45265538fe7b3a76bf0c9be2d97ab0d19",
           "delivery": "bundle",
           "asset": "mxc_ffi"
         }
       ]
     },
     "windows-x64": {
-      "runner": "win22 20261112.366.7",
+      "runner": "win22 20261129.381.1",
       "toolchain": "Visual Studio 17.14.45, cmake version 3.31.6, Rust 1.93 (x86_64-pc-windows-msvc)",
       "files": [
         {
           "name": "mxc_ffi.dll",
-          "sha256": "49bb82873833ff52bb86d5541151cb7118b6f59b1306bb6886e0e22aea541fd0",
-          "url": "https://github.com/Telosnex/mxc_sdk_dart/releases/download/native-d62c95ce33e1c465/windows-x64-mxc_ffi.dll.gz",
-          "downloadSha256": "64203195e1186cc659310e6d69c1f3cd5752009146de799770dc3ecbea354ba0",
+          "sha256": "48571d6a6f89052e1d222f549db89fabbaa4d18a6fe9e0d81cde14eb5f026cd9",
+          "url": "https://github.com/Telosnex/mxc_sdk_dart/releases/download/native-33c7503f73e832e2/windows-x64-mxc_ffi.dll.gz",
+          "downloadSha256": "06dbb025c813fcf6ca9f6f29a6233618d47c6f602d7c4a6bd347c3ea6df3ebc1",
           "delivery": "bundle",
           "asset": "mxc_ffi"
         }
