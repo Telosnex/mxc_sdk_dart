@@ -1,3 +1,14 @@
+## 0.2.0
+
+- `mxc_ffi.dll` is built from microsoft/mxc v1.2.0. MXC 1.2.0 adds a field to
+  the native error detail, so this version needs a 1.2.0 library.
+- `MxcError.details` holds the structured data that MXC reports with an
+  error. It can contain policy paths; `toString` does not show it.
+- A failed completion poll reports MXC's error message, operation, and native
+  code, from `mxc_sandbox_try_wait_with_error`.
+- MXC 1.2.0 rejects a ProcessContainer filesystem policy path that is not a
+  full Windows path.
+
 ## 0.1.2
 
 - Add a runnable example that checks whether MXC can enforce a container

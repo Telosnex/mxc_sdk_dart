@@ -49,8 +49,8 @@ Differences from the Node SDK:
   A helper isolate drives each one with the blocking stream functions of
   `mxc_ffi`.
 - After a kill or a timeout, completion is polled with
-  `mxc_sandbox_try_wait`, not waited on in a blocking call. The C ABI does
-  not allow a kill during a blocking wait.
+  `mxc_sandbox_try_wait_with_error`, not waited on in a blocking call. The C
+  ABI does not allow a kill during a blocking wait.
 
 ## The native library
 
@@ -58,7 +58,7 @@ The build hook uses [kiln](https://github.com/Telosnex/kiln). It downloads
 `mxc_ffi.dll` from a GitHub release when `native_artifacts/prebuilt.json`
 matches the package sources. Otherwise it builds the `mxc_ffi` crate of
 microsoft/mxc at the commit in `native_artifacts/sources.json` (tag
-`v1.1.0`). A source build needs Windows, rustup, and the Rust target:
+`v1.2.0`). A source build needs Windows, rustup, and the Rust target:
 
 ```
 rustup target add aarch64-pc-windows-msvc x86_64-pc-windows-msvc
@@ -69,7 +69,7 @@ rustup target add aarch64-pc-windows-msvc x86_64-pc-windows-msvc
 The library is built without Microsoft telemetry routing. From 1.1.0, a
 release build of MXC sends Required diagnostic events to Microsoft, and
 `telemetry.enabled` does not turn them off (see
-[MXC diagnostic data](https://github.com/microsoft/mxc/blob/v1.1.0/docs/telemetry.md)).
+[MXC diagnostic data](https://github.com/microsoft/mxc/blob/v1.2.0/docs/telemetry.md)).
 The hook builds with an empty `MXC_TELEMETRY_COMPONENT_PATH`, which MXC
 documents as the build without routing. It then fails if the built library
 contains the routing group of the MXC checkout.

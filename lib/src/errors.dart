@@ -1,6 +1,8 @@
-// Ported from @microsoft/mxc-sdk 1.1.0, sdk/node/src/v1/errors.ts and
+// Ported from @microsoft/mxc-sdk 1.2.0, sdk/node/src/v1/errors.ts and
 // sdk/node/src/bindings/native-error.ts.
 // Copyright (c) Microsoft Corporation. Licensed under the MIT License.
+
+import 'dart:convert';
 
 /// The error codes of the MXC wire contract.
 enum MxcErrorCode {
@@ -32,6 +34,7 @@ final class MxcError implements Exception {
     this.nativeCode,
     this.remediation,
     this.ffiStatus,
+    this.details,
   });
 
   final MxcErrorCode code;
@@ -48,6 +51,12 @@ final class MxcError implements Exception {
 
   /// The status that mxc_ffi returned, if the failure came from it.
   final int? ffiStatus;
+
+  /// Backend-specific structured data, or null.
+  ///
+  /// It can contain policy resource paths. [toString] does not show it;
+  /// filter it before you log or serialize it.
+  final Map<String, Object?>? details;
 
   @override
   String toString() {
@@ -84,6 +93,7 @@ MxcError nativeStatusError(
   String? operation,
   String? nativeCode,
   String? remediation,
+  String? detailsJson,
   String? fallback,
 }) => MxcError(
   errorCodeForNativeStatus(status),
@@ -92,4 +102,22 @@ MxcError nativeStatusError(
   nativeCode: nativeCode,
   remediation: remediation,
   ffiStatus: status,
+  details: detailsJson == null ? null : _decodeDetails(status, detailsJson),
 );
+
+Map<String, Object?> _decodeDetails(int status, String json) {
+  Object? value;
+  String? cause;
+  try {
+    value = jsonDecode(json);
+  } on FormatException catch (error) {
+    cause = error.message;
+  }
+  if (value is Map<String, Object?>) return value;
+  throw MxcError(
+    MxcErrorCode.backendError,
+    'native runtime returned malformed error details: '
+    '${cause ?? 'expected a JSON object'}',
+    ffiStatus: status,
+  );
+}
