@@ -1,4 +1,4 @@
-// Ported from @microsoft/mxc-sdk 1.1.0, sdk/node/src/bindings/native-error.ts.
+// Ported from @microsoft/mxc-sdk 1.2.0, sdk/node/src/bindings/native-error.ts.
 // Copyright (c) Microsoft Corporation. Licensed under the MIT License.
 
 import 'dart:ffi';
@@ -20,6 +20,7 @@ MxcError takeNativeError(int status, Pointer<MxcErrorDetail> detail) {
       operation: read(fields.operation),
       nativeCode: read(fields.nativeCode),
       remediation: read(fields.remediation),
+      detailsJson: read(fields.detailsJson),
     );
   } finally {
     mxcErrorDetailFree(detail);

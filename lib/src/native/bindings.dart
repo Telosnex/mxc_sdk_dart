@@ -1,4 +1,4 @@
-// Bindings for the C ABI of mxc_ffi (microsoft/mxc v1.1.0,
+// Bindings for the C ABI of mxc_ffi (microsoft/mxc v1.2.0,
 // src/ffi/mxc_ffi/src). The build hook bundles the library as the code asset
 // below. Each function is safe to call from any isolate.
 @DefaultAsset('package:mxc_sdk_dart/mxc_ffi')
@@ -23,6 +23,9 @@ final class MxcErrorDetail extends Struct {
   external Pointer<Utf8> operation;
   external Pointer<Utf8> nativeCode;
   external Pointer<Utf8> remediation;
+
+  /// Backend-specific structured data as a JSON object. Added in MXC 1.2.0.
+  external Pointer<Utf8> detailsJson;
 }
 
 @Native<
@@ -138,13 +141,15 @@ external void mxcWriteStreamFree(Pointer<MxcWriteStream> stream);
     Pointer<Int32>,
     Pointer<Int32>,
     Pointer<Int32>,
+    Pointer<MxcErrorDetail>,
   )
->(symbol: 'mxc_sandbox_try_wait')
-external int mxcSandboxTryWait(
+>(symbol: 'mxc_sandbox_try_wait_with_error')
+external int mxcSandboxTryWaitWithError(
   Pointer<MxcSandbox> handle,
   Pointer<Int32> outExit,
   Pointer<Int32> outRunning,
   Pointer<Int32> outTimedOut,
+  Pointer<MxcErrorDetail> outError,
 );
 
 @Native<Int32 Function(Pointer<MxcSandbox>)>(symbol: 'mxc_sandbox_kill')

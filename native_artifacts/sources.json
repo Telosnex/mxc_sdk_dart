@@ -4,7 +4,7 @@
     {
       "name": "mxc",
       "git": "https://github.com/microsoft/mxc.git",
-      "commit": "c66201839d63cae2239db5e92f1f1d6076cf5181",
+      "commit": "d666552e8d88074f337ac522973341221f5f15cb",
       "targets": ["windows-arm64", "windows-x64"]
     }
   ]

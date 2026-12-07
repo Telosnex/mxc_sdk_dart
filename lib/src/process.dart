@@ -1,4 +1,4 @@
-// Ported from @microsoft/mxc-sdk 1.1.0, sdk/node/src/v1/container-process.ts
+// Ported from @microsoft/mxc-sdk 1.2.0, sdk/node/src/v1/container-process.ts
 // and the lifecycle driver of sdk/node/src/bindings/streaming.ts.
 // Copyright (c) Microsoft Corporation. Licensed under the MIT License.
 //
@@ -298,10 +298,15 @@ final class MxcProcess {
     final exit = arena<Int32>();
     final running = arena<Int32>()..value = 1;
     final timedOut = arena<Int32>();
-    _check(
-      mxcSandboxTryWait(_handle, exit, running, timedOut),
-      'polling sandbox process failed',
+    final error = arena<MxcErrorDetail>();
+    final status = mxcSandboxTryWaitWithError(
+      _handle,
+      exit,
+      running,
+      timedOut,
+      error,
     );
+    if (status != 0) throw takeNativeError(status, error);
     return (
       exitCode: exit.value,
       running: running.value != 0,
