@@ -1,3 +1,7 @@
+## 0.2.1
+
+- `mxc_ffi.dll` is built from microsoft/mxc v1.3.0. The Dart API is unchanged.
+
 ## 0.2.0
 
 - `mxc_ffi.dll` is built from microsoft/mxc v1.2.0. MXC 1.2.0 adds a field to
